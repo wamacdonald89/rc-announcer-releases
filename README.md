@@ -4,7 +4,9 @@ Your club race, called like a grand prix: two commentators, a stadium crowd and 
 
 ## Download
 
-Get the newest version from **[the latest release](../../releases/latest)**:
+**[Download page](https://wamacdonald89.github.io/rc-announcer-releases/)**
+
+Or take the files straight from [the latest release](../../releases/latest):
 
 - **Mac** (Apple and Intel): the file ending `-mac.dmg`
 - **Windows** 10 and 11: the file starting `RC-Announcer-Setup`
