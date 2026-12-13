@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; connect-src https://api.github.com">
-<meta name="description" content="RC Announcer: live AI race commentary for radio-control car racing. Download for Mac and Windows.">
-<title>RC Announcer</title>
+<meta name="description" content="Wolf RC: live AI race commentary for radio-control car racing. Download for Mac and Windows.">
+<title>Wolf RC</title>
 <style>
 @font-face { font-family: 'Big Shoulders'; src: url('fonts/big-shoulders-display-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'Sofia Sans'; src: url('fonts/sofia-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 1 1000; font-display: swap; }
@@ -24,7 +24,8 @@ body {
 }
 main { max-width: 44rem; }
 .brand { display: flex; align-items: center; gap: 0.9rem; font: 800 1.05rem/1 'Big Shoulders', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
-.brand i { width: 2.6rem; height: 0.85rem; background: var(--eye); clip-path: polygon(0 0, 100% 22%, 80% 100%, 14% 78%); }
+.mark { height: 2.2rem; fill: var(--pelt); }
+.mark .iris { fill: var(--eye); }
 h1 { margin-top: clamp(2.5rem, 9vw, 6rem); font: 800 clamp(3.2rem, 11vw, 6.5rem)/0.9 'Big Shoulders', sans-serif; text-transform: uppercase; color: var(--chalk); letter-spacing: 0.005em; }
 .lede { margin-top: 1.4rem; max-width: 34rem; font-size: 1.2rem; }
 .gets { margin-top: 2.8rem; display: grid; gap: 0.9rem; max-width: 30rem; }
@@ -41,7 +42,7 @@ h1 { margin-top: clamp(2.5rem, 9vw, 6rem); font: 800 clamp(3.2rem, 11vw, 6.5rem)
 </head>
 <body>
 <main>
-  <div class="brand"><i></i>RC Announcer</div>
+  <div class="brand"><svg class="mark" viewBox="254 284 516 460" aria-hidden="true"><polygon points="260,480 408,342 385,415 596,290 764,341 610,375 375,540 292,496 315,562 283,545" /><polygon points="682,408 734,396 665,548 545,576 492,566 546,550 628,527" /><polygon points="428,596 503,608 570,618 733,539 598,656 431,634 316,738 374,628" /><polygon class="iris" points="450,537 614,427 584,512 498,546" /></svg>Wolf RC</div>
   <h1>Your club race, called like a grand prix.</h1>
   <p class="lede">Two commentators, a stadium crowd and a title theme, live from your LiveRC timing.</p>
   <!-- Each button works as it is (it opens the latest release). The script below turns it into
@@ -68,7 +69,8 @@ fetch('https://api.github.com/repos/wamacdonald89/rc-announcer-releases/releases
       link.querySelector('.meta').textContent += ` · ${Math.round(file.size / 1e6)} MB`;
     };
     point('mac', /-mac\.dmg$/);
-    point('win', /^RC-Announcer-Setup.*\.exe$/);
+    // Installers were named RC-Announcer until 0.1.3; either name is found.
+    point('win', /-Setup.*\.exe$/);
     document.getElementById('version').textContent = `Version ${release.tag_name.replace(/^v/, '')}. `;
   })
   .catch(() => {});
