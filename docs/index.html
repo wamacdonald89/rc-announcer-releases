@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; connect-src https://api.github.com">
+<meta name="description" content="RC Announcer: live AI race commentary for radio-control car racing. Download for Mac and Windows.">
+<title>RC Announcer</title>
+<style>
+@font-face { font-family: 'Big Shoulders'; src: url('fonts/big-shoulders-display-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Sofia Sans'; src: url('fonts/sofia-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 1 1000; font-display: swap; }
+:root {
+  --hue: 128;
+  --pit: oklch(15% 0.006 var(--hue)); --tarmac: oklch(19% 0.007 var(--hue)); --rail: oklch(31% 0.009 var(--hue));
+  --pelt: oklch(58% 0.01 var(--hue)); --fur: oklch(74% 0.012 var(--hue)); --chalk: oklch(95% 0.012 var(--hue));
+  --eye: oklch(82% 0.2 var(--hue)); --eye-ink: oklch(22% 0.06 var(--hue));
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh; background: var(--pit); color: var(--fur);
+  background-image: repeating-linear-gradient(104deg, transparent 0 46px, oklch(100% 0 0 / 0.018) 46px 47px);
+  font: 400 1.0625rem/1.55 'Sofia Sans', system-ui, sans-serif;
+  padding: clamp(1.5rem, 6vw, 5rem);
+}
+main { max-width: 44rem; }
+.brand { display: flex; align-items: center; gap: 0.9rem; font: 800 1.05rem/1 'Big Shoulders', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+.brand i { width: 2.6rem; height: 0.85rem; background: var(--eye); clip-path: polygon(0 0, 100% 22%, 80% 100%, 14% 78%); }
+h1 { margin-top: clamp(2.5rem, 9vw, 6rem); font: 800 clamp(3.2rem, 11vw, 6.5rem)/0.9 'Big Shoulders', sans-serif; text-transform: uppercase; color: var(--chalk); letter-spacing: 0.005em; }
+.lede { margin-top: 1.4rem; max-width: 34rem; font-size: 1.2rem; }
+.gets { margin-top: 2.8rem; display: grid; gap: 0.9rem; max-width: 30rem; }
+.get { display: grid; gap: 0.15rem; padding: 1.05rem 1.6rem 1.1rem 1.9rem; text-decoration: none; background: var(--eye); color: var(--eye-ink); clip-path: polygon(1.1rem 0, 100% 0, calc(100% - 1.1rem) 100%, 0 100%); transition: translate 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+.get:hover, .get:focus-visible { translate: 0.35rem 0; outline: none; }
+.get .os { font: 800 1.75rem/1 'Big Shoulders', sans-serif; text-transform: uppercase; letter-spacing: 0.03em; }
+.get .meta { font-size: 0.9rem; font-weight: 600; }
+.version { margin-top: 1.2rem; font-size: 0.95rem; color: var(--pelt); }
+.version a { color: var(--fur); }
+.notes { margin-top: 3.5rem; padding-top: 1.6rem; border-top: 1px solid var(--rail); display: grid; gap: 1rem; max-width: 36rem; font-size: 0.98rem; }
+.notes b { color: var(--chalk); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .get { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><i></i>RC Announcer</div>
+  <h1>Your club race, called like a grand prix.</h1>
+  <p class="lede">Two commentators, a stadium crowd and a title theme, live from your LiveRC timing.</p>
+  <!-- Each button works as it is (it opens the latest release). The script below turns it into
+       a direct download and fills in the version and size. -->
+  <div class="gets">
+    <a class="get" id="mac" href="https://github.com/wamacdonald89/rc-announcer-releases/releases/latest"><span class="os">Download for Mac</span><span class="meta">Apple and Intel</span></a>
+    <a class="get" id="win" href="https://github.com/wamacdonald89/rc-announcer-releases/releases/latest"><span class="os">Download for Windows</span><span class="meta">Windows 10 and 11</span></a>
+  </div>
+  <p class="version"><span id="version"></span>Installed copies update themselves. <a href="https://github.com/wamacdonald89/rc-announcer-releases/releases">All versions</a></p>
+  <div class="notes">
+    <p><b>You need two accounts:</b> ElevenLabs for the voices and OpenRouter for the words. Paste one key from each into the app; it shows how many races each has left. A demo race is included, so you can try it with no track running.</p>
+    <p><b>First open:</b> your computer may warn that it does not recognise the maker. On Windows choose More info, then Run anyway. On a Mac, open System Settings, Privacy &amp; Security, and choose Open Anyway.</p>
+  </div>
+</main>
+<script>
+fetch('https://api.github.com/repos/wamacdonald89/rc-announcer-releases/releases/latest')
+  .then((res) => (res.ok ? res.json() : Promise.reject()))
+  .then((release) => {
+    const point = (id, pattern) => {
+      const file = release.assets.find((a) => pattern.test(a.name));
+      if (!file) return;
+      const link = document.getElementById(id);
+      link.href = file.browser_download_url;
+      link.querySelector('.meta').textContent += ` · ${Math.round(file.size / 1e6)} MB`;
+    };
+    point('mac', /-mac\.dmg$/);
+    point('win', /^RC-Announcer-Setup.*\.exe$/);
+    document.getElementById('version').textContent = `Version ${release.tag_name.replace(/^v/, '')}. `;
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
