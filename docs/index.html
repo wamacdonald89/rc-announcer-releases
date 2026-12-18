@@ -22,56 +22,91 @@ body {
   font: 400 1.0625rem/1.55 'Sofia Sans', system-ui, sans-serif;
   padding: clamp(1.5rem, 6vw, 5rem);
 }
-main { max-width: 44rem; }
+main { max-width: 44rem; margin-inline: auto; }
 .brand { display: flex; align-items: center; gap: 0.9rem; font: 800 1.05rem/1 'Big Shoulders', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
 .mark { height: 2.2rem; fill: var(--pelt); }
 .mark .iris { fill: var(--eye); }
-h1 { margin-top: clamp(2.5rem, 9vw, 6rem); font: 800 clamp(3.2rem, 11vw, 6.5rem)/0.9 'Big Shoulders', sans-serif; text-transform: uppercase; color: var(--chalk); letter-spacing: 0.005em; }
+.intro { margin-top: clamp(2.5rem, 8vw, 5rem); }
+h1 { font: 800 clamp(3.2rem, 11vw, 6.5rem)/0.9 'Big Shoulders', sans-serif; text-transform: uppercase; color: var(--chalk); letter-spacing: 0.005em; text-wrap: balance; }
 .lede { margin-top: 1.4rem; max-width: 34rem; font-size: 1.2rem; }
-.gets { margin-top: 2.8rem; display: grid; gap: 0.9rem; max-width: 30rem; }
-.get { display: grid; gap: 0.15rem; padding: 1.05rem 1.6rem 1.1rem 1.9rem; text-decoration: none; background: var(--eye); color: var(--eye-ink); clip-path: polygon(1.1rem 0, 100% 0, calc(100% - 1.1rem) 100%, 0 100%); transition: translate 180ms cubic-bezier(0.22, 1, 0.36, 1); }
-.get:hover, .get:focus-visible { translate: 0.35rem 0; outline: none; }
-.get .os { font: 800 1.75rem/1 'Big Shoulders', sans-serif; text-transform: uppercase; letter-spacing: 0.03em; }
-.get .meta { font-size: 0.9rem; font-weight: 600; }
-.version { margin-top: 1.2rem; font-size: 0.95rem; color: var(--pelt); }
-.version a { color: var(--fur); }
+.downloads { margin-top: 2.25rem; }
+h2 { font: 800 1.2rem/1.1 'Big Shoulders', sans-serif; letter-spacing: 0.1em; color: var(--chalk); text-transform: uppercase; }
+.gets { margin-top: 1rem; display: grid; gap: 0.7rem; max-width: 34rem; }
+.get:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 1rem 1.9rem; text-decoration: none; background: var(--eye); color: var(--eye-ink); clip-path: polygon(0.9rem 0, 100% 0, calc(100% - 0.9rem) 100%, 0 100%); transition: translate 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+.get::after { content: ''; width: 1.05rem; height: 1.24rem; background: currentColor; clip-path: polygon(43% 0, 57% 0, 57% 54%, 83% 32%, 93% 43%, 50% 79%, 7% 43%, 17% 32%, 43% 54%, 43% 0, 0 0, 0 88%, 100% 88%, 100% 100%, 0 100%, 0 0); }
+.get:hover, .get:focus-visible { translate: 0.35rem 0; }
+.get:focus-visible .os { text-decoration: underline; text-underline-offset: 0.12em; }
+.get .os { font: 800 clamp(1.35rem, 5vw, 1.65rem)/1.1 'Big Shoulders', sans-serif; text-transform: uppercase; letter-spacing: 0.02em; }
+.get .meta { margin-left: auto; font-size: 0.95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.version, #mac-help { margin-top: 1rem; max-width: 34rem; font-size: 0.98rem; }
+.version a, #mac-help a, #mac-help b { color: var(--chalk); }
+@media (max-width: 32rem) {
+  .get:not([hidden]) { display: grid; grid-template-columns: 1fr auto; padding-inline: 1.5rem; column-gap: 0.5rem; }
+  .get .meta { margin-left: 0; }
+  .get::after { grid-column: 2; grid-row: 1 / 3; }
+}
 .notes { margin-top: 3.5rem; padding-top: 1.6rem; border-top: 1px solid var(--rail); display: grid; gap: 1rem; max-width: 36rem; font-size: 0.98rem; }
 .notes b { color: var(--chalk); font-weight: 600; }
+@media (min-width: 68rem) {
+  main { max-width: 78rem; display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 6vw; }
+  .brand, .notes { grid-column: 1 / -1; }
+  h1 { font-size: clamp(4.4rem, 7vw, 6.25rem); }
+  .downloads { margin-top: 5rem; }
+  .notes { max-width: none; grid-template-columns: inherit; column-gap: inherit; }
+}
 @media (prefers-reduced-motion: reduce) { .get { transition: none; } }
 </style>
 </head>
 <body>
 <main>
   <div class="brand"><svg class="mark" viewBox="254 284 516 460" aria-hidden="true"><polygon points="260,480 408,342 385,415 596,290 764,341 610,375 375,540 292,496 315,562 283,545" /><polygon points="682,408 734,396 665,548 545,576 492,566 546,550 628,527" /><polygon points="428,596 503,608 570,618 733,539 598,656 431,634 316,738 374,628" /><polygon class="iris" points="450,537 614,427 584,512 498,546" /></svg>Wolf RC</div>
-  <h1>Your club race, called like a grand prix.</h1>
-  <p class="lede">Two commentators, a stadium crowd and a title theme, live from your LiveRC timing.</p>
-  <!-- Each button works as it is (it opens the latest release). The script below turns it into
-       a direct download and fills in the version and size. -->
-  <div class="gets">
-    <a class="get" id="mac" href="https://github.com/wamacdonald89/rc-announcer-releases/releases/latest"><span class="os">Download for Mac</span><span class="meta">Apple and Intel</span></a>
-    <a class="get" id="win" href="https://github.com/wamacdonald89/rc-announcer-releases/releases/latest"><span class="os">Download for Windows</span><span class="meta">Windows 10 and 11</span></a>
+  <div class="intro">
+    <h1>Your club race, called like a grand prix.</h1>
+    <p class="lede">Two commentators, a stadium crowd and a title theme, live from your LiveRC timing.</p>
   </div>
-  <p class="version"><span id="version"></span>Installed copies update themselves. <a href="https://github.com/wamacdonald89/rc-announcer-releases/releases">All versions</a></p>
+  <section class="downloads" aria-labelledby="download-title">
+    <h2 id="download-title">Download Wolf RC</h2>
+    <!-- Each button works as it is (it opens the latest release). The script below turns it into
+         a direct download and fills in the version and size. -->
+    <div class="gets">
+      <a class="get" id="win" href="https://github.com/wamacdonald89/rc-announcer-releases/releases/latest"><span class="os">Windows</span><span class="meta">10 and 11 · x64</span></a>
+      <a class="get" id="mac-arm64" href="https://github.com/wamacdonald89/rc-announcer-releases/releases/latest"><span class="os">Mac (Apple Silicon)</span><span class="meta">ARM64</span></a>
+      <a class="get" id="mac-x64" href="https://github.com/wamacdonald89/rc-announcer-releases/releases/latest"><span class="os">Mac (Intel)</span><span class="meta">x64</span></a>
+      <a class="get" id="mac" hidden href="https://github.com/wamacdonald89/rc-announcer-releases/releases/latest"><span class="os">Mac</span><span class="meta">Apple Silicon + Intel</span></a>
+    </div>
+    <p id="mac-help">Open the Apple menu and choose <a href="https://support.apple.com/en-us/116943">About This Mac</a>. If you see <b>Chip</b>, choose Apple Silicon. If you see <b>Processor</b>, choose Intel.</p>
+    <p class="version"><span id="version"></span>Installed copies update themselves. <a href="https://github.com/wamacdonald89/rc-announcer-releases/releases">All versions</a></p>
+  </section>
   <div class="notes">
-    <p><b>You need two accounts:</b> ElevenLabs for the voices and OpenRouter for the words. Paste one key from each into the app; it shows how many races each has left. A demo race is included, so you can try it with no track running.</p>
-    <p><b>First open:</b> your computer may warn that it does not recognise the maker. On Windows choose More info, then Run anyway. On a Mac, open System Settings, Privacy &amp; Security, and choose Open Anyway.</p>
+    <p><b>Install Wolf RC.</b> On a Mac, open the disk image and drag Wolf RC into Applications. On Windows, run the downloaded installer.</p>
+    <p><b>Set up commentary.</b> Paste your ElevenLabs and OpenRouter keys into Wolf RC for voices and writing. You can try the included demo race at any time.</p>
   </div>
 </main>
 <script>
 fetch('https://api.github.com/repos/wamacdonald89/rc-announcer-releases/releases/latest')
   .then((res) => (res.ok ? res.json() : Promise.reject()))
   .then((release) => {
-    const point = (id, pattern) => {
-      const file = release.assets.find((a) => pattern.test(a.name));
+    const version = release.tag_name.replace(/^v/, '');
+    const asset = suffix => release.assets.find(a => a.name === `Wolf-RC-${version}-mac${suffix}.dmg`);
+    const point = (id, file) => {
       if (!file) return;
       const link = document.getElementById(id);
+      link.hidden = false;
       link.href = file.browser_download_url;
       link.querySelector('.meta').textContent += ` · ${Math.round(file.size / 1e6)} MB`;
     };
-    point('mac', /-mac\.dmg$/);
+    const arm = asset('-arm64'), intel = asset('-x64');
+    const universal = asset('') || release.assets.find(a => /^RC-Announcer-.*-mac\.dmg$/.test(a.name));
+    if (universal && !(arm && intel)) {
+      point('mac', universal);
+      for (const id of ['mac-arm64', 'mac-x64', 'mac-help']) document.getElementById(id).hidden = true;
+    } else {
+      point('mac-arm64', arm);
+      point('mac-x64', intel);
+    }
     // Installers were named RC-Announcer until 0.1.3; either name is found.
-    point('win', /-Setup.*\.exe$/);
-    document.getElementById('version').textContent = `Version ${release.tag_name.replace(/^v/, '')}. `;
+    point('win', release.assets.find(a => /-Setup.*\.exe$/.test(a.name)));
+    document.getElementById('version').textContent = `Version ${version}. `;
   })
   .catch(() => {});
 </script>
